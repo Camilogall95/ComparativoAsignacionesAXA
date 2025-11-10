@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import pyodbc
+import os
+import streamlit as st
 import plotly.express as px
 
 # ---------------------------
@@ -13,19 +15,31 @@ st.write("Selecciona dos asignaciones para comparar los valores de cartera.")
 # ---------------------------
 # CONEXIÓN A SQL SERVER
 # ---------------------------
+
 def conectar_sql():
     try:
-        conn = pyodbc.connect(
-            'DRIVER={SQL Server};'
-            'SERVER=192.168.58.60\\OGMS0060;'
-            'DATABASE=SQLAXACOL;'
-            'Trusted_Connection=yes;'
+        # Leer las variables de entorno configuradas en Render
+        server = os.getenv("DATABASE_SERVER")
+        database = os.getenv("DATABASE_NAME")
+        username = os.getenv("DATABASE_USER")
+        password = os.getenv("DATABASE_PASSWORD")
+
+        # Cadena de conexión
+        conn_str = (
+            f"DRIVER={{ODBC Driver 18 for SQL Server}};"
+            f"SERVER={server};"
+            f"DATABASE={database};"
+            f"UID={username};"
+            f"PWD={password};"
+            "TrustServerCertificate=yes;"
         )
+
+        conn = pyodbc.connect(conn_str)
         return conn
+
     except Exception as e:
         st.error(f"❌ Error de conexión: {e}")
         return None
-
 # ---------------------------
 # CARGAR LISTA DE ASIGNACIONES
 # ---------------------------

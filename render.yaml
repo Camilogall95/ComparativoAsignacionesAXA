@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: comparativo-asig
+    env: python
+    region: oregon
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "streamlit run app.py --server.port 10000 --server.address 0.0.0.0"
+    envVars:
+      - key: DATABASE_SERVER
+        value: 192.168.58.60\OGMS0060
+      - key: DATABASE_NAME
+        value: SQLAXACOL
+      - key: DATABASE_USER
+        value: usuarioSQL
+      - key: DATABASE_PASSWORD
+        value: tu_password
